@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Loader, Typography} from '@jahia/moonstone';
-import styles from './RolesUsage.scss';
+import styles from './RolesUsage.module.scss';
 import {GET_ORPHANED_ACES, GET_ROLES} from './RolesUsage.gql';
 import {RolesTable} from './RolesTable';
 import {OrphanedAces} from './OrphanedAces';

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Loader} from '@jahia/moonstone';
-import styles from './RolesUsage.scss';
+import styles from './RolesUsage.module.scss';
 import {GET_ROLE_ACES} from './RolesUsage.gql';
 
 export const RoleAcesDetails = ({role}) => {
