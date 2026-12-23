@@ -7,7 +7,7 @@ principal no longer exists), through an administration UI and a GraphQL API.
 - **Group / Artifact:** `org.jahia.community:support-roles-usage`
 - **Version:** `1.0.0-SNAPSHOT`
 - **Module type:** `system`
-- **Jahia required version:** `8.2.2.1`
+- **Jahia required version:** `8.2.3.11`
 - **Depends on:** `default`, `graphql-dxm-provider`
 
 ## What it does
@@ -92,7 +92,7 @@ mvn clean install
 ```
 
 The produced OSGi bundle is `target/support-roles-usage-1.0.0-SNAPSHOT.jar`.
-The module requires Jahia 8.2.2.0 or later and app-shell 4.1 or later.
+The module requires Jahia 8.2.3.11 or later and app-shell 4.1 or later.
 
 ### Frontend only
 
