@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {useMutation} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button} from '@jahia/moonstone';
-import styles from './RolesUsage.scss';
+import styles from './RolesUsage.module.scss';
 import {REMOVE_ORPHANED_ACES} from './RolesUsage.gql';
 
 export const OrphanedAces = ({orphans, onCleanupDone}) => {

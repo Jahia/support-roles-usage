@@ -8,7 +8,7 @@ npm-debug.log*
 yarn-error.log
 *.log
 
-# Webpack build output (generated into src/main/resources by `yarn build`)
+# Vite build output (generated into src/main/resources by `yarn build`)
 src/main/resources/javascript/apps/
 
 # IDE
@@ -16,3 +16,11 @@ src/main/resources/javascript/apps/
 *.iml
 .vscode/
 .DS_Store
+
+# Vite / Module Federation temporary files
+.__*
+
+# Yarn 4
+.yarn/*
+!.yarn/patches
+!.yarn/releases

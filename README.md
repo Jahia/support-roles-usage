@@ -7,7 +7,7 @@ principal no longer exists), through an administration UI and a GraphQL API.
 - **Group / Artifact:** `org.jahia.community:support-roles-usage`
 - **Version:** `1.0.0-SNAPSHOT`
 - **Module type:** `system`
-- **Jahia required version:** `8.2.2.1`
+- **Jahia required version:** `8.2.3.11`
 - **Depends on:** `default`, `graphql-dxm-provider`
 
 ## What it does
@@ -83,29 +83,31 @@ A JavaScript admin route registered under
 
 ## Build
 
-Java + JS are built together by Maven (the `frontend-maven-plugin` installs Node/Yarn
-locally and runs the webpack production build during `generate-resources`):
+Java + JS are built together by Maven (the `frontend-maven-plugin` installs Node and
+Corepack locally, then runs `yarn install` and the Vite build with Yarn 4 during
+`generate-resources`):
 
 ```bash
 mvn clean install
 ```
 
 The produced OSGi bundle is `target/support-roles-usage-1.0.0-SNAPSHOT.jar`.
+The module requires Jahia 8.2.3.11 or later and app-shell 4.1 or later.
 
 ### Frontend only
 
+Node 22.12 or later and Yarn 4 (`corepack enable`):
+
 ```bash
 yarn install
-yarn build            # development build
-yarn build:production # production build (what Maven runs)
+yarn build            # Vite production build (what Maven runs)
 yarn watch            # rebuild on change
 yarn lint             # eslint
 ```
 
-Webpack outputs the federated bundle into
-`src/main/resources/javascript/apps/` (`remoteEntry.js`,
-`support-roles-usage.bundle.js` and lazy chunks), which the bundle plugin then
-ships as static resources.
+Vite and `@jahia/vite-federation-plugin` output the federated bundle into
+`src/main/resources/javascript/apps/` (`remoteEntry.js`, `mf-manifest.json` and
+chunks under `assets/`), which the bundle plugin then ships as static resources.
 
 ## Repository provenance
 
@@ -117,6 +119,6 @@ This repository was reconstructed from the compiled artifacts
   verbatim from the JARs.
 - **The React/JSX/SCSS sources** were recovered from the webpack `sourcesContent`
   embedded in the shipped `*.js.map` source maps (lossless).
-- **`webpack.config.js`, `.eslintrc.json`, `.gitignore` and this README** were
+- **The build configuration (originally `webpack.config.js`, now `vite.config.js`), `.eslintrc.json`, `.gitignore` and this README** were
   regenerated to reproduce the observed build outputs; they are not present in the
   artifacts and may differ slightly from the originals.

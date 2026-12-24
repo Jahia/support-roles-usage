@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import PropTypes from 'prop-types';
 import {useTranslation} from 'react-i18next';
-import styles from './RolesUsage.scss';
+import styles from './RolesUsage.module.scss';
 import {RoleAcesDetails} from './RoleAcesDetails';
 
 const STATUS_STYLE = {
