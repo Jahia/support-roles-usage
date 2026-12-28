@@ -35,7 +35,7 @@ export const RolesUsageAdmin = () => {
         <LayoutContent hasPadding className={styles.ru_layout} header={<Header title={t('label.title')}/>}>
             <Paper className={styles.ru_card}>
                 <Typography className={styles.ru_description}>{t('label.description')}</Typography>
-                <h3 className={styles.ru_sectionTitle}>{t('label.rolesSection')}</h3>
+                <h2 className={styles.ru_sectionTitle}>{t('label.rolesSection')}</h2>
                 {rolesLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
                 {rolesError && (
                     <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
@@ -46,7 +46,7 @@ export const RolesUsageAdmin = () => {
             </Paper>
 
             <Paper className={styles.ru_card}>
-                <h3 className={styles.ru_sectionTitle}>{t('label.orphansSection')}</h3>
+                <h2 className={styles.ru_sectionTitle}>{t('label.orphansSection')}</h2>
                 {orphansLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
                 {orphansError && (
                     <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
