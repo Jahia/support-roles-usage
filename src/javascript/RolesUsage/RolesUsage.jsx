@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Loader, Typography} from '@jahia/moonstone';
+import {Header, LayoutContent, Loader, Paper, Typography} from '@jahia/moonstone';
 import styles from './RolesUsage.module.scss';
 import {GET_ORPHANED_ACES, GET_ROLES} from './RolesUsage.gql';
 import {RolesTable} from './RolesTable';
@@ -32,44 +32,30 @@ export const RolesUsageAdmin = () => {
     };
 
     return (
-        <div className={styles.ru_container}>
-            <div className={styles.ru_content}>
-                <div className={styles.ru_pageHeader}>
-                    <h2>{t('label.title')}</h2>
-                    <Typography className={styles.ru_description}>{t('label.description')}</Typography>
-                </div>
+        <LayoutContent hasPadding className={styles.ru_layout} header={<Header title={t('label.title')}/>}>
+            <Paper className={styles.ru_card}>
+                <Typography className={styles.ru_description}>{t('label.description')}</Typography>
+                <h3 className={styles.ru_sectionTitle}>{t('label.rolesSection')}</h3>
+                {rolesLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
+                {rolesError && (
+                    <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
+                        {t('label.loadError')}
+                    </div>
+                )}
+                {roles && <RolesTable roles={roles}/>}
+            </Paper>
 
-                <div className={styles.ru_panel}>
-                    <div className={styles.ru_panelHeading}>
-                        <h3>{t('label.rolesSection')}</h3>
+            <Paper className={styles.ru_card}>
+                <h3 className={styles.ru_sectionTitle}>{t('label.orphansSection')}</h3>
+                {orphansLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
+                {orphansError && (
+                    <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
+                        {t('label.loadError')}
                     </div>
-                    <div className={styles.ru_panelBody}>
-                        {rolesLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
-                        {rolesError && (
-                        <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
-                            {t('label.loadError')}
-                        </div>
-                    )}
-                        {roles && <RolesTable roles={roles}/>}
-                    </div>
-                </div>
-
-                <div className={styles.ru_panel}>
-                    <div className={styles.ru_panelHeading}>
-                        <h3>{t('label.orphansSection')}</h3>
-                    </div>
-                    <div className={styles.ru_panelBody}>
-                        {orphansLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
-                        {orphansError && (
-                        <div className={`${styles.ru_alert} ${styles['ru_alert--error']}`} role="alert">
-                            {t('label.loadError')}
-                        </div>
-                    )}
-                        {orphans && <OrphanedAces orphans={orphans} onCleanupDone={handleCleanupDone}/>}
-                    </div>
-                </div>
-            </div>
-        </div>
+                )}
+                {orphans && <OrphanedAces orphans={orphans} onCleanupDone={handleCleanupDone}/>}
+            </Paper>
+        </LayoutContent>
     );
 };
 

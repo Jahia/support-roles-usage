@@ -74,8 +74,10 @@ export const OrphanedAces = ({orphans, onCleanupDone}) => {
                         <Button
                             id="ru-remove-orphans"
                             type="button"
+                            size="big"
+                            variant="outlined"
+                            color="danger"
                             label={t('label.removeAll')}
-                            variant="destructive"
                             isDisabled={removing}
                             onClick={() => setShowConfirm(true)}
                         />
