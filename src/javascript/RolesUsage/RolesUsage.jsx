@@ -34,7 +34,9 @@ export const RolesUsageAdmin = () => {
     return (
         <LayoutContent hasPadding className={styles.ru_layout} header={<Header title={t('label.title')}/>}>
             <Paper className={styles.ru_card}>
-                <Typography className={styles.ru_description}>{t('label.description')}</Typography>
+                <div className={styles.ru_description}>
+                    <Typography>{t('label.description')}</Typography>
+                </div>
                 <h2 className={styles.ru_sectionTitle}>{t('label.rolesSection')}</h2>
                 {rolesLoading && <div className={styles.ru_loading} role="status"><Loader size="small"/></div>}
                 {rolesError && (
