@@ -74,8 +74,10 @@ export const OrphanedAces = ({orphans, onCleanupDone}) => {
                         <Button
                             id="ru-remove-orphans"
                             type="button"
+                            size="big"
+                            variant="outlined"
+                            color="danger"
                             label={t('label.removeAll')}
-                            variant="destructive"
                             isDisabled={removing}
                             onClick={() => setShowConfirm(true)}
                         />
@@ -92,7 +94,7 @@ export const OrphanedAces = ({orphans, onCleanupDone}) => {
                         aria-describedby="ru-confirm-desc"
                         className={styles.ru_dialog}
                     >
-                        <h3 id="ru-confirm-title" className={styles.ru_dialogTitle}>{t('label.confirmTitle')}</h3>
+                        <h2 id="ru-confirm-title" className={styles.ru_dialogTitle}>{t('label.confirmTitle')}</h2>
                         <p id="ru-confirm-desc" className={styles.ru_dialogDesc}>
                             {t('label.confirmMessage', {count: orphans.length})}
                         </p>
